@@ -299,8 +299,9 @@ class RosboardClient(ReconnectingClientFactory, WebSocketClientFactory):
             self.setProtocolOptions(
                 autoPingInterval=self._env_float("WS_PING_INTERVAL_S", 20.0),
                 autoPingTimeout=self._env_float("WS_PING_TIMEOUT_S", 8.0),
-                # Autobahn 17 uses autoPingSize rather than autoPingPayload.
-                autoPingSize=8,
+                # Autobahn 17 uses autoPingSize rather than autoPingPayload,
+                # and from 20 on it only accepts 12 to 125 bytes.
+                autoPingSize=12,
                 openHandshakeTimeout=connection_timeout,
                 closeHandshakeTimeout=2.0,
             )
@@ -309,7 +310,7 @@ class RosboardClient(ReconnectingClientFactory, WebSocketClientFactory):
             self.setProtocolOptions(
                 autoPingInterval=self._env_float("WS_PING_INTERVAL_S", 20.0),
                 autoPingTimeout=self._env_float("WS_PING_TIMEOUT_S", 8.0),
-                autoPingSize=8,
+                autoPingSize=12,
             )
 
         try:

@@ -53,8 +53,9 @@ def png_gray_decode(binary_data: str) -> np.ndarray:
     @param binary_data (str) the base64 encoded png string
     @return np.ndarray the single channel grayscale image data
     """
+    # frombuffer, not fromstring: numpy 2 (Ubuntu 26.04) removed the latter.
     return cv2.imdecode(
-        np.fromstring(base64.b64decode(binary_data), dtype="uint8"),
+        np.frombuffer(base64.b64decode(binary_data), dtype="uint8"),
         cv2.IMREAD_UNCHANGED,
     )
 
