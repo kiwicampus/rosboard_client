@@ -5,7 +5,7 @@
 License:
     Rosboard Client: a client for streaming data from a server using rosboard.
     Copyright (C) 2022 Kiwibot, Inc. or its Affiliates, Ai&Robotics
-    
+
     This file is part of Rosboard Client.
 
     Rosboard Client is free software: you can redistribute it and/or modify it
@@ -24,12 +24,14 @@ License:
 Code Information:
     Code Information:
     Maintainer: Eng. Pedro Alejandro Gonzalez B
-	Mail: pedro@kiwibot.com
+    Mail: pedro@kiwibot.com
 """
+
 # =============================================================================
 
 import json
 import logging
+import os
 import threading
 import time
 
@@ -198,8 +200,18 @@ class RosboardClient(ReconnectingClientFactory, WebSocketClientFactory):
             else:
                 socket_url = "ws://" + host + "/rosboard/v1"
 
-        WebSocketClientFactory.__init__(self, url=socket_url)
         self.logger.info(f"connecting to {socket_url}")
+
+        # Robots require auth: pass the token shown in the rosboard web UI after login
+        token = os.environ.get("ROSBOARD_TOKEN")
+        if token:
+            socket_url += "?token=" + token
+        else:
+            self.logger.warning(
+                "ROSBOARD_TOKEN not set: the server may reject or limit this client"
+            )
+
+        WebSocketClientFactory.__init__(self, url=socket_url)
         self.connector = connectWS(self, timeout=connection_timeout)
 
         # protocol object. Set when the socket is ready
