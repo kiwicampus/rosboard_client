@@ -33,6 +33,14 @@ ngrok tcp 8888
 ```
 The url that ngrok provides can be used as host for creating the rosboard client.
 
+## Authentication
+Robots run rosboard with Google login enabled, and reject websocket clients without a valid token. To connect:
+1. Open the robot's rosboard web UI and sign in.
+2. In the browser devtools console, run `localStorage.getItem('foxglove_token')` and copy the value. It expires after 7 days.
+3. Export it before launching the client: `export ROSBOARD_TOKEN=<token>`.
+
+The client appends it to the socket URL as `?token=<token>`. Treat it like a password: anyone holding it can read and publish topics on the robot.
+
 ## How to use it
 **Note:** Running the rosboard client requires the usage of our own `rosboard` fork running in the server side. This fork provides the required functionalities for the client to work as intended. Some of the functionalities that are available in our fork are:
 - Streaming topics from the client to the server.
